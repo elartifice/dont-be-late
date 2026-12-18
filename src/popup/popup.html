@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <title>Don't Be Late</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div id="root" class="popup" data-testid="popup-root" data-state="loading" aria-busy="true">
+      <header class="topbar">
+        <img class="topbar__logo" src="icons/icon48.png" width="28" height="28" alt="">
+        <div class="topbar__text">
+          <h1 class="topbar__title">Don't Be Late</h1>
+          <p id="status-line" class="topbar__status" data-testid="status-line">Loading…</p>
+        </div>
+        <div class="topbar__actions">
+          <div id="pause-anchor" class="menu-anchor">
+            <button
+              id="pause-button"
+              class="icon-btn"
+              type="button"
+              data-testid="pause-button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="pause-menu"
+              aria-label="Pause opening meetings"
+              title="Pause opening meetings"
+            ></button>
+            <div id="pause-menu" class="menu" role="menu" aria-label="Pause opening meetings" hidden>
+              <p class="menu__title" aria-hidden="true">Pause opening meetings</p>
+              <button class="menu__item" type="button" role="menuitem" data-testid="pause-1h" data-pause="hour">
+                For 1 hour
+              </button>
+              <button class="menu__item" type="button" role="menuitem" data-testid="pause-tomorrow" data-pause="tomorrow">
+                Until tomorrow
+              </button>
+              <button class="menu__item" type="button" role="menuitem" data-testid="pause-forever" data-pause="forever">
+                Until I resume
+              </button>
+            </div>
+          </div>
+          <button
+            id="sync-button"
+            class="icon-btn"
+            type="button"
+            data-testid="sync-button"
+            aria-label="Sync calendars now"
+            title="Sync calendars now"
+          ></button>
+          <button
+            id="options-button"
+            class="icon-btn"
+            type="button"
+            data-testid="options-button"
+            aria-label="Open settings"
+            title="Open settings"
+          ></button>
+        </div>
+      </header>
+      <div id="notices" class="notices"></div>
+      <main id="content" class="content"></main>
+      <div id="toast-region" class="toast-region"></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Don't Be Late · Settings</title>
+    <link rel="icon" href="icons/icon48.png">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <div id="root" class="page" data-testid="options-root" data-state="loading" aria-busy="true">
+      <header class="page__header">
+        <img class="page__logo" src="icons/icon48.png" width="44" height="44" alt="">
+        <div>
+          <h1 class="page__title">Don't Be Late</h1>
+          <p class="page__lead">Opens your meetings and their documents right when they start.</p>
+        </div>
+      </header>
+
+      <div id="load-error-slot" role="alert"></div>
+      <div id="setup-slot"></div>
+
+      <section class="section" aria-labelledby="accounts-title">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 id="accounts-title" class="section__title">Google accounts</h2>
+            <p class="section__lead">
+              Every ticked calendar is watched. A meeting that sits on two of them opens only once.
+            </p>
+          </div>
+          <div class="section__actions">
+            <button id="sync-now" class="btn" type="button" data-testid="sync-now">Sync now</button>
+            <button id="add-account" class="btn btn--primary" type="button" data-testid="add-account" disabled>
+              <span id="add-account-label">Add account</span>
+            </button>
+          </div>
+        </div>
+        <div id="account-error-slot" role="alert"></div>
+        <div id="accounts" class="accounts"></div>
+      </section>
+
+      <section class="section" aria-labelledby="settings-title">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 id="settings-title" class="section__title">Settings</h2>
+            <p class="section__lead">Changes are saved as you make them.</p>
+          </div>
+        </div>
+        <fieldset id="settings-fields" class="settings" aria-labelledby="settings-title" disabled>
+          <div class="card">
+            <h3 class="card__title">When to open</h3>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-leadMinutes">Open the meeting</label>
+                <p id="help-leadMinutes" class="setting__help">
+                  How early the call opens, so you are already in the room when it starts.
+                </p>
+              </div>
+              <select id="setting-leadMinutes" class="select" aria-describedby="help-leadMinutes"></select>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-lateJoinMinutes">Still open when late</label>
+                <p id="help-lateJoinMinutes" class="setting__help">
+                  If the computer was asleep or Chrome was closed at start time, the meeting opens afterwards, up to
+                  this limit.
+                </p>
+              </div>
+              <select id="setting-lateJoinMinutes" class="select" aria-describedby="help-lateJoinMinutes"></select>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-holdWhileLocked">Wait while the screen is locked</label>
+                <p id="help-holdWhileLocked" class="setting__help">
+                  Nothing opens on a locked screen. The meeting opens when you unlock, if it is not too late by then.
+                </p>
+              </div>
+              <input id="setting-holdWhileLocked" class="switch" type="checkbox" aria-describedby="help-holdWhileLocked">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">What opens</h3>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-openTarget">Open in</label>
+                <p id="help-openTarget" class="setting__help">Where the call and its documents appear.</p>
+              </div>
+              <select id="setting-openTarget" class="select" aria-describedby="help-openTarget">
+                <option value="tab">A new tab in the current window</option>
+                <option value="window">A new window</option>
+              </select>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-openAttachments">Attached files</label>
+                <p id="help-openAttachments" class="setting__help">
+                  Files attached to the calendar event open in background tabs next to the call.
+                </p>
+              </div>
+              <input id="setting-openAttachments" class="switch" type="checkbox" aria-describedby="help-openAttachments">
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-openDescriptionDocs">Documents linked in the description</label>
+                <p id="help-openDescriptionDocs" class="setting__help">
+                  Google Docs, Sheets, Slides and Drive links written in the event description open too.
+                </p>
+              </div>
+              <input
+                id="setting-openDescriptionDocs"
+                class="switch"
+                type="checkbox"
+                aria-describedby="help-openDescriptionDocs"
+              >
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-useAuthUser">Open as the invited account</label>
+                <p id="help-useAuthUser" class="setting__help">
+                  Meet and Docs open signed in as the account the meeting belongs to, not your browser's default one.
+                </p>
+              </div>
+              <input id="setting-useAuthUser" class="switch" type="checkbox" aria-describedby="help-useAuthUser">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">Which meetings</h3>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-includeTentative">Meetings you answered “Maybe” to</label>
+                <p id="help-includeTentative" class="setting__help">
+                  Open them by themselves, just like the ones you accepted.
+                </p>
+              </div>
+              <input id="setting-includeTentative" class="switch" type="checkbox" aria-describedby="help-includeTentative">
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-includeUnanswered">Invitations you have not answered</label>
+                <p id="help-includeUnanswered" class="setting__help">
+                  Open them by themselves too. When off, they stay in the popup with an “Open anyway” button.
+                </p>
+              </div>
+              <input
+                id="setting-includeUnanswered"
+                class="switch"
+                type="checkbox"
+                aria-describedby="help-includeUnanswered"
+              >
+            </div>
+            <p class="card__note">Meetings you declined never open by themselves.</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">Notifications</h3>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-notifyOnOpen">Tell me when a meeting opens</label>
+                <p id="help-notifyOnOpen" class="setting__help">
+                  A desktop notification names the meeting that was just opened.
+                </p>
+              </div>
+              <input id="setting-notifyOnOpen" class="switch" type="checkbox" aria-describedby="help-notifyOnOpen">
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <label class="setting__label" for="setting-headsUpMinutes">Heads-up before a meeting</label>
+                <p id="help-headsUpMinutes" class="setting__help">
+                  An early notification with “Join now” and “Skip this one” buttons. It has to come before the meeting opens.
+                </p>
+              </div>
+              <select id="setting-headsUpMinutes" class="select" aria-describedby="help-headsUpMinutes"></select>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="section" aria-labelledby="test-title">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 id="test-title" class="section__title">Try it</h2>
+          </div>
+        </div>
+        <div class="card">
+          <div class="setting">
+            <div class="setting__text">
+              <p class="setting__label">Send a test meeting</p>
+              <p class="setting__help">
+                Adds a pretend meeting that starts in a moment. A demo page opens in place of the call, with a sample
+                document beside it, following the settings above.
+              </p>
+              <div id="test-note-slot" role="status"></div>
+            </div>
+            <button id="test-meeting" class="btn" type="button" data-testid="test-meeting">Send a test meeting</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="diag-title">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 id="diag-title" class="section__title">Diagnostics</h2>
+            <p class="section__lead">
+              Useful when something did not open as expected. Nothing here contains passwords or tokens.
+            </p>
+          </div>
+          <div class="section__actions">
+            <button id="copy-diagnostics" class="btn" type="button" data-testid="copy-diagnostics">
+              <span id="copy-diagnostics-label">Copy diagnostics</span>
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <dl class="diag">
+            <div class="diag__row">
+              <dt>Version</dt>
+              <dd id="diag-version" data-testid="diag-version">…</dd>
+            </div>
+            <div class="diag__row">
+              <dt>OAuth client</dt>
+              <dd id="diag-client" data-testid="diag-client">…</dd>
+            </div>
+            <div class="diag__row">
+              <dt>Redirect URI</dt>
+              <dd id="diag-redirect-uri" data-testid="diag-redirect-uri">…</dd>
+            </div>
+            <div class="diag__row">
+              <dt>Last sync</dt>
+              <dd id="diag-last-sync" data-testid="diag-last-sync">…</dd>
+            </div>
+          </dl>
+          <div class="log-head">
+            <h3 id="log-title" class="card__title">Recent activity</h3>
+            <button id="log-refresh" class="btn btn--sm" type="button" data-testid="log-refresh">Refresh</button>
+          </div>
+          <ol id="log-list" class="log" data-testid="log-list" aria-labelledby="log-title" tabindex="0"></ol>
+        </div>
+      </section>
+
+      <p id="saved-indicator" class="saved" data-testid="saved-indicator" role="status"></p>
+      <div id="toast-region" class="toast-region"></div>
+    </div>
+
+    <template id="setup-template">
+      <section class="card setup" data-testid="setup-card" aria-labelledby="setup-title">
+        <h2 id="setup-title" class="setup__title">Finish setup: add a Google OAuth client</h2>
+        <p class="setup__lead">
+          Don't Be Late reads your calendars through a Google OAuth client that you own. That client is not set up in
+          this build yet, so accounts cannot be added.
+        </p>
+        <ol class="steps">
+          <li>
+            In
+            <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer"
+              >Google Cloud Console › Google Auth Platform › Clients</a
+            >, create an OAuth client of type <strong>Web application</strong>. The project needs the Google Calendar
+            API enabled.
+          </li>
+          <li>
+            Give it this <strong>Authorized redirect URI</strong>:
+            <span class="copy-field">
+              <code data-testid="redirect-uri"></code>
+              <button class="btn btn--sm" type="button" data-testid="copy-redirect-uri">Copy</button>
+            </span>
+          </li>
+          <li>
+            In the project folder, copy <code>.env.example</code> to <code>.env</code> and fill in the client ID and
+            secret.
+          </li>
+          <li>Run <code>npm run build</code>, then reload the extension on <code>chrome://extensions</code>.</li>
+        </ol>
+      </section>
+    </template>
+
+    <script src="options.js"></script>
+  </body>
+</html>

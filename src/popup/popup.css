@@ -1,0 +1,443 @@
+html,
+body {
+  width: 380px;
+}
+
+body {
+  /* Tall enough for the pause menu to open inside an otherwise empty popup. */
+  min-height: 250px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* --- Top bar ------------------------------------------------------------ */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.topbar__logo {
+  flex: none;
+  border-radius: 7px;
+}
+
+.topbar__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar__title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.topbar__status {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 2px;
+}
+
+.icon-btn[aria-expanded="true"],
+.icon-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.icon-btn.is-spinning .icon {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn.is-spinning .icon {
+    animation-duration: 2.8s;
+  }
+}
+
+/* --- Pause menu --------------------------------------------------------- */
+
+.menu-anchor {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: 212px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.menu__title {
+  padding: 6px 10px 5px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.menu__item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu__item:hover,
+.menu__item:focus-visible {
+  background: var(--surface-2);
+}
+
+.menu__item:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --- Notices under the top bar ------------------------------------------ */
+
+.notices {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.notices:empty {
+  display: none;
+}
+
+/* Title and button share a line; the explanation runs full width below. */
+.notice--stacked {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 3px 10px;
+  padding-bottom: 11px;
+}
+
+.notice--stacked .notice__body {
+  display: contents;
+}
+
+.notice--stacked .notice__text {
+  grid-area: 2 / 2 / 3 / 4;
+}
+
+.notice--stacked > .btn {
+  grid-area: 1 / 3;
+}
+
+/* --- Content ------------------------------------------------------------ */
+
+.content {
+  padding: 0 12px 14px;
+}
+
+/* No text-transform here: the label must read "Today" to tests and screen readers alike. */
+.day__header {
+  padding: 14px 2px 4px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.event {
+  display: grid;
+  gap: 3px;
+  padding: 10px 2px 11px;
+  border-top: 1px solid var(--border);
+}
+
+.event:first-child,
+.event--next + .event {
+  border-top-color: transparent;
+}
+
+.event__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.event__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event__countdown {
+  flex: none;
+  color: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.event__when {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event__account {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.event__account-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event__actions {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.event__docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.event--muted .event__title {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* The next meeting that will open: the one thing to read at a glance. */
+
+.event--next {
+  gap: 4px;
+  margin: 2px 0 8px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
+}
+
+.event--next:first-child {
+  border-color: var(--accent-line);
+}
+
+.event--next:last-child {
+  margin-bottom: 0;
+}
+
+.event__eyebrow {
+  flex: 1;
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.event--next .event__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.event--next .event__countdown {
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.event--next .event__account {
+  color: var(--text-2);
+}
+
+/* The card is wide enough to show the time in full; a long tag drops below it. */
+.event--next .event__row {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.event--next .event__when {
+  flex: none;
+  max-width: 100%;
+}
+
+/* These two tags would vanish into the card's own tint. */
+.event--next .tag--neutral,
+.event--next .tag--accent {
+  background: var(--surface);
+}
+
+.event__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--accent-line);
+}
+
+.event__auto {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.event__auto .icon {
+  color: var(--accent-text);
+}
+
+/* --- Document chips ----------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 170px;
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    color 0.12s;
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip--doc .icon {
+  color: #4285f4;
+}
+
+.chip--sheet .icon {
+  color: #1e9e5a;
+}
+
+.chip--slides .icon {
+  color: #e0a100;
+}
+
+.event--next .chip {
+  border-color: var(--accent-line);
+}
+
+/* --- Whole-popup states ------------------------------------------------- */
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 20px 22px;
+  text-align: center;
+}
+
+.state__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.state--problem .state__icon {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.state__title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.state__text {
+  max-width: 290px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.state .btn {
+  margin-top: 12px;
+}
+
+.footnote {
+  margin-top: 6px;
+  padding: 12px 2px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.state + .footnote {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}

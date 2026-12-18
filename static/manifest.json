@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Don't Be Late",
+  "version": "1.0.0",
+  "description": "Opens your meetings and their attached docs right when they start, across several Google accounts and calendars.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsLYCYCzNHlir40wSHslnzWoZapAhz6e8/u0n6ZCB+6fGDv50yx5/O1G2mapa8/GG/+ULSl1ZLaH9sCZTJzBespqL++5LyQKm/Q2+TY6ov8ph1CY5TuMZ5AvaTX/TDJSgOmLkzpHt29YJiudxtq/NQY9BbzU4S1e9gh6PkRTJOAXAvNlXPUeye52xMZApmeKh8i0oHvYAa3pKrnSA8V9CI3rGU6jaYjM9jZqI0NnivbY1Tox++B3ExqRND5I3t+szDhTchZ/6s43697WVGmYBiwq3XVbo+pscnVIm/mYV3kdTyINSw3jT0Y5b/lC05ycRVKGlumVH8pYhhf4saSF5UQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms", "identity", "storage", "tabs", "notifications", "idle"],
+  "host_permissions": ["https://www.googleapis.com/*", "https://oauth2.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Don't Be Late",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

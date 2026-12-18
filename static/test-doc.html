@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample document · Don't Be Late</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f6fb;
+        --card: #ffffff;
+        --text: #1f2333;
+        --muted: #5f6368;
+        --accent: #4f46e5;
+        --accent-soft: #eeedfd;
+        --border: #e3e3ee;
+        --line: #ececf4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15161d;
+          --card: #1f2029;
+          --text: #ececf4;
+          --muted: #a2a4b3;
+          --accent: #8b85f5;
+          --accent-soft: #2a2950;
+          --border: #30313d;
+          --line: #2b2c38;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 520px;
+        padding: 40px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+      .badge {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      .lines {
+        margin-top: 28px;
+        display: grid;
+        gap: 12px;
+      }
+      .lines span {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--line);
+      }
+      .lines span:nth-child(2) {
+        width: 86%;
+      }
+      .lines span:nth-child(3) {
+        width: 64%;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Sample document</span>
+      <h1>This is where an attached document would open.</h1>
+      <p>
+        Files attached to a calendar event, and Google Docs linked in its description, open in background
+        tabs like this one, right next to the meeting, so the agenda is ready when you join.
+      </p>
+      <p>You can choose which documents open in the extension's options. This tab is safe to close.</p>
+      <div class="lines" aria-hidden="true"><span></span><span></span><span></span></div>
+    </main>
+  </body>
+</html>

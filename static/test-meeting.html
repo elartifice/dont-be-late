@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test meeting · Don't Be Late</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f6fb;
+        --card: #ffffff;
+        --text: #1f2333;
+        --muted: #5f6368;
+        --accent: #4f46e5;
+        --accent-soft: #eeedfd;
+        --border: #e3e3ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15161d;
+          --card: #1f2029;
+          --text: #ececf4;
+          --muted: #a2a4b3;
+          --accent: #8b85f5;
+          --accent-soft: #2a2950;
+          --border: #30313d;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main {
+        max-width: 520px;
+        padding: 40px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+      strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Test meeting</span>
+      <h1>It works. This is where your meeting would open.</h1>
+      <p>
+        When a real meeting is about to start, <strong>Don't Be Late</strong> opens its video call here, in
+        the Google account the invitation belongs to.
+      </p>
+      <p>The tab next to this one shows where an attached document would open. You can close both.</p>
+    </main>
+  </body>
+</html>
