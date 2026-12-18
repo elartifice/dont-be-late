@@ -42,7 +42,9 @@ export function byId<T extends HTMLElement = HTMLElement>(id: string): T {
   return node as T;
 }
 
-// Stroke icons on a 24 px grid.
+// Stroke icons on a 24 px grid. Several use path data from Feather Icons
+// (https://github.com/feathericons/feather), MIT License, Copyright (c)
+// 2013-2023 Cole Bemis; full notice in THIRD_PARTY_NOTICES.md.
 const ICONS = {
   alert: [
     'M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z',

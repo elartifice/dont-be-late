@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run",
     "test:e2e": "node scripts/build.mjs --test && playwright test",
+    "screenshots": "node scripts/build.mjs --test && playwright test --config playwright.screenshots.config.ts",
     "test": "npm run typecheck && npm run test:unit && npm run test:e2e"
   },
   "devDependencies": {

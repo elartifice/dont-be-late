@@ -6,7 +6,7 @@ import type { Settings } from '../../src/shared/types';
 import { EXTENSION_REDIRECT_URI, TEST_CLIENT_ID, TEST_CLIENT_SECRET, eventKey, expect, meeting, test } from './fixtures';
 import { ANA, clock, connect, eventRow, openPopup, setSetting, startOf, webTabs } from './helpers';
 
-/** The defaults the brief promises a new user. */
+/** The defaults a new user starts with. */
 const DEFAULTS: Settings = {
   leadMinutes: 1,
   lateJoinMinutes: 10,

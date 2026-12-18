@@ -17,5 +17,5 @@
     "allowImportingTsExtensions": false,
     "resolveJsonModule": true
   },
-  "include": ["src", "tests", "playwright.config.ts", "vitest.config.ts"]
+  "include": ["src", "tests", "playwright.config.ts", "playwright.screenshots.config.ts", "vitest.config.ts"]
 }
