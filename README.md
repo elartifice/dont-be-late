@@ -13,6 +13,7 @@
 <p align="center">
   <img alt="Chrome, Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4F46E5?logo=googlechrome&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6B7280"></a>
   <img alt="Calendar access: read-only" src="https://img.shields.io/badge/calendar%20access-read--only-16A34A">
   <img alt="No server, no tracking" src="https://img.shields.io/badge/server-none-16A34A">
 </p>
@@ -194,10 +195,10 @@ it into Playwright's Chromium and drive the real sign-in, sync, scheduling and t
 resolve any other host name during the tests, so nothing leaves the machine. The screenshots are taken the same
 way, with made-up accounts and meetings.
 
-## Credits
+## License
 
-Several icons use path data from [Feather Icons](https://github.com/feathericons/feather) (MIT); see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Several icons use path data from [Feather Icons](https://github.com/feathericons/feather), also
+MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

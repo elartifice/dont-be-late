@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Chrome extension that opens your meetings and their attached docs when they start, across several Google accounts and calendars.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
